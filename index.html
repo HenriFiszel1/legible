@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legible podcast</title>
-<meta name="claude:search" content="Website for Legible, a student-hosted podcast that explains frontier technology through conversations with founders. Each interviewed company gets its own page with a plain-English explainer, a technical diagram, key numbers, timeline and highlights from the episode. A dark, minimal, aerospace-style site with a rotating dot-matrix globe and orbit tracks, like a mission control or engineering datasheet, with large real photographs (NASA, U.S. Space Force and Wikimedia Commons) on the home cards and as full-bleed covers on each company page. Includes a Watch section linking the full Xona and Bedrock interviews and the Xona short clips on Google Drive.">
+<meta name="claude:search" content="Website for Legible, a student-hosted podcast that explains frontier technology through conversations with founders. Each interviewed company gets its own page with a plain-English explainer, a technical diagram, key numbers, timeline and highlights from the episode. A dark, minimal, aerospace-style site with a rotating dot-matrix globe and orbit tracks, with a full-screen looping video hero from the show, and large real photographs (NASA, U.S. Space Force and Wikimedia Commons) on the home cards and as full-bleed covers on each company page. Includes a Watch section linking the full Xona and Bedrock interviews and the Xona short clips on Google Drive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07080a;--bg2:#0d0f12;--ink:#eceef2;--soft:#8b919c;--dim:#4a4f58;--line:#1e2228;--line2:#2b3038;--acc:#ff4d1f}
 *{box-sizing:border-box;min-width:0}
@@ -15,7 +15,7 @@ html{scroll-padding-top:72px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:0}
 a{color:inherit}
-.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--soft)}
+.m{font-size:14px;color:var(--soft)}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -90,13 +90,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border:1px solid var(--line2);border-radius:999px}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .dia{width:100%;height:auto;display:block}
-.dia text{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--soft)}
+.dia text{font-family:Inter,sans-serif;font-size:11px;fill:var(--soft)}
 .dia .t2{fill:var(--ink)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .figs div{padding:24px 20px 26px;border-left:1px solid var(--line2)}
 .figs div:first-child{border-left:0;padding-left:0}
 .figs b{display:block;font:600 clamp(30px,3.6vw,48px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:10px}
-.figs div:first-child b{color:var(--acc)}
+
 .figs span{color:var(--soft);font-size:14px;display:block;max-width:18em}
 @media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line2)}}
 .body2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
@@ -113,7 +113,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .tl .m{color:var(--acc)}
 .asked{margin:0;padding:8px 18px 12px 38px;color:#c4c8d0}
 .asked li{padding:6px 0}
-.asked li::marker{color:var(--dim);font-family:"JetBrains Mono",monospace;font-size:12px}
+.asked li::marker{color:var(--dim);font-family:Inter,sans-serif;font-size:12px}
 .quotes{border-top:1px solid var(--line);background:var(--bg2)}
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0;border-top:1px solid var(--line2)}
 blockquote{margin:0;padding:28px 28px 28px 0;border-bottom:1px solid var(--line2);font:500 clamp(20px,2vw,26px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
@@ -197,6 +197,24 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 .rv.in{opacity:1;transform:none}
 .card.rv.in:hover{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.earth img,.cover>.ph img{animation:none}}
+.vhero{position:relative;min-height:calc(100vh - 61px);min-height:calc(100svh - 61px);display:flex;align-items:center;overflow:hidden;padding:clamp(80px,12vh,140px) max(4vw,16px)}
+.vhero .bg{position:absolute;inset:0}
+.vhero .bg img,.vhero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vhero .bg img{animation:drift 40s ease-in-out infinite alternate}
+.vhero .bg video{opacity:0;transition:opacity 1.2s}
+.vhero .bg video.on{opacity:1}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.78) 0%,rgba(7,8,10,.45) 55%,rgba(7,8,10,.15) 100%),linear-gradient(0deg,#07080a 0%,transparent 30%)}
+.vhero .wrap{position:relative;z-index:1;width:100%}
+.vhero h1{font:700 clamp(48px,8.2vw,124px)/.98 "Inter Tight",sans-serif;letter-spacing:-.035em;max-width:11em;margin:0 0 28px}
+.vhero p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#e2e5ea;max-width:34em;margin:0 0 36px}
+.vhero .btn{min-height:56px;padding:0 28px;font-size:17px;border-radius:999px}
+.about .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+.about .stage canvas{width:100%;height:100%;display:block}
+.feat .scr.ph{background:#0d0f12;padding:0;align-items:center;justify-content:center}
+.feat .scr.ph img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .scr.ph img{transform:scale(1.05)}
+.feat .scr.ph::after{border:0;inset:0;border-radius:0;background:rgba(7,8,10,.45)}
+.cover .who{font-size:16px;color:#e2e5ea}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -208,20 +226,14 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 </div></nav>
 
 <main id="home-view">
-  <section class="hero band"><div class="wrap">
-    <div>
-      <h1>Frontier tech,<br><span>made legible.</span></h1>
-      <p class="lead">We're Henri and Edin. We get the founders building <b>navigation satellites, Moon rovers and self-driving excavators</b> on a call and ask them to explain it like we're twelve. Then we write it up here, one page per company, with the videos.</p>
-      <div class="cta"><a class="btn" href="#watch">Watch the interviews</a><a class="btn o" href="#companies">Read the companies</a></div>
+  <section class="vhero">
+    <div class="bg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1920px-The_Earth_seen_from_Apollo_17.jpg" alt="" aria-hidden="true"><video id="herovid" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
+    <div class="wrap">
+      <h1>Frontier tech, explained by the people building it.</h1>
+      <p>Legible is a student podcast. Henri Fiszel and Edin Cheng sit down with the founders behind navigation satellites, Moon rovers and self-driving excavators, and ask the questions you&rsquo;d actually ask.</p>
+      <div class="cta"><a class="btn" href="#watch">Watch the episodes</a><a class="btn o" href="#companies">Meet the companies</a></div>
     </div>
-    <div class="stage"><canvas id="globe" aria-label="Rotating dot-matrix Earth with orbit tracks for a navigation satellite and the Moon" role="img"></canvas>
-      <div class="hud m"><span>Recorded 2026</span><span>Hosts: Henri Fiszel, Edin Cheng</span></div></div>
-  </div>
-  <div class="wrap tk"><div class="ticker">
-    <div><b>3</b><span class="m">companies on the record</span></div>
-    <div><b>8</b><span class="m">videos: 2 full interviews, 6 clips</span></div>
-    <div><b>100,000+</b><span class="m">views across platforms</span></div>
-  </div></div></section>
+  </section>
 
   <section class="band" id="companies"><div class="wrap">
     <div class="sh"><h2>Companies on the show</h2><p>Each page covers what the company builds, how it works, who we spoke to and what we asked them.</p></div>
@@ -234,22 +246,13 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
     <p class="vnote">The videos live in the Legible Google Drive for now, so you may need to request access to play them. Public uploads are coming.</p>
   </div></section>
 
-  <section class="earth band"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1920px-The_Earth_seen_from_Apollo_17.jpg" alt="The whole Earth photographed from Apollo 17" loading="lazy" decoding="async"><div class="wrap">
-    <blockquote>GPS is kind of the invisible utility that powers everything in the modern world.<cite>Brian Manning, Xona Space Systems, on Legible</cite></blockquote>
-    <a class="credit" href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" target="_blank" rel="noopener">Photo: NASA / Apollo 17 crew, public domain</a>
-  </div></section>
-
   <section class="about band" id="about"><div class="wrap">
     <div>
       <h2>Why Legible exists</h2>
-      <p>Legible is a student-run podcast that turns complex technology news into something anyone can follow. We interview engineers, rocket scientists and young founders, and ask the questions a curious high schooler would actually ask.</p>
-      <p>One rule for every episode: understand the idea before the business.</p>
+      <p>Legible started as two high schoolers who kept reading about deep tech and not understanding it. We interview engineers, rocket scientists and young founders, and ask the questions a curious high schooler would actually ask.</p>
+      <p>One rule for every episode: understand the idea before the business. We stay on the physics until it clicks, then get to the founder&rsquo;s story and who pays.</p><p>100,000+ views across platforms so far.</p>
     </div>
-    <ol class="proto">
-      <li><span class="m">Part one</span><div><b>How it actually works</b><p>Why GPS is really a clock. Why the Moon needs cars. We stay on the physics until it clicks.</p></div></li>
-      <li><span class="m">Part two</span><div><b>The founder's path</b><p>How an obsession, a side project or a lab result became a company.</p></div></li>
-      <li><span class="m">Part three</span><div><b>Who pays, and what's next</b><p>The first customer, the hardest problem and what has to go right.</p></div></li>
-    </ol>
+    <div class="stage"><canvas id="globe" aria-label="Rotating dot Earth with orbit tracks for Xona, GPS and the Moon" role="img"></canvas></div>
   </div></section>
 </main>
 
@@ -379,8 +382,8 @@ const dia={
 };
 
 const pic=(i,alt)=>`<img src="${esc(i.u)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${i.pos}">`;
-document.getElementById('idx').innerHTML=C.map(c=>`<a class="card rv" href="#${c.id}"><div class="ph">${pic(c.img,c.img.cap)}<span class="tag m" style="color:#eceef2">${esc(c.field)}</span></div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.card)}</p><span class="m">${esc(c.guest)}</span><div class="k"><span><b>${esc(c.figs[0][0])}</b><br><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></div></div></a>`).join('');
-document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr">${c.quotes[0]?`<q>${esc(c.quotes[0][0])}</q>`:''}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
+document.getElementById('idx').innerHTML=C.map(c=>`<a class="card rv" href="#${c.id}"><div class="ph">${pic(c.img,c.img.cap)}</div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.card)}</p><span class="m">${esc(c.guest)}</span><div class="k"><span><b>${esc(c.figs[0][0])}</b><br><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></div></div></a>`).join('');
+document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(c.img,'')}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
 const nl=document.getElementById('navlinks');
 nl.innerHTML=C.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#about">About</a>';
 const home=document.getElementById('home-view'),co=document.getElementById('co-view');
@@ -389,7 +392,7 @@ function watch(c){
  const v=c.vids;
  if(!v)return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2><p>The ${esc(c.name)} episode isn't up yet. It'll be here when it is.</p></div></div></section>`;
  return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2></div><div class="ep">
-  <a class="feat" href="${esc(v.full[1])}" target="_blank" rel="noopener"><div class="scr">${c.quotes[0]?`<q>${esc(c.quotes[0][0])}</q>`:''}<span class="play"></span></div><div class="cap"><b>${esc(v.full[0])}</b><span>Open in Drive ↗</span></div></a>
+  <a class="feat" href="${esc(v.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(c.img,'')}<span class="play"></span></div><div class="cap"><b>${esc(v.full[0])}</b><span>Open in Drive ↗</span></div></a>
   <div>${v.clips.length?`<ul class="clips">${v.clips.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener"><i></i><span>${esc(k[0])}</span><small>Short ↗</small></a></li>`).join('')}</ul>`:`${c.quotes[1]?`<blockquote style="padding-top:0">${esc(c.quotes[1][0])}<cite>${esc(c.quotes[1][1])}</cite></blockquote>`:''}<p class="vnote">Short clips from this one are on the way.</p>`}
   <p class="vnote">Videos are in the Legible Google Drive, so you may need to request access to play them.</p></div>
  </div></div></section>`;
@@ -397,11 +400,11 @@ function watch(c){
 function page(c){
  const o=C.filter(x=>x.id!==c.id);
  return `<section class="cover band"><div class="ph">${pic(c.img,c.img.cap)}</div><div class="wrap">
-  <div><a class="back" href="#companies">← All companies</a><div class="m" style="color:#cfd3da">${esc(c.field)}</div><h1>${esc(c.name)}</h1><p class="one">${esc(c.one)}</p><span class="chip"><i></i>On Legible: ${esc(c.guest)}</span></div>
+  <div><a class="back" href="#companies">← All companies</a><h1>${esc(c.name)}</h1><p class="one">${esc(c.one)}</p><p class="who">On Legible: ${esc(c.guest)}</p></div>
   <p class="cap">${esc(c.img.cap)}<a class="credit" href="${esc(c.img.link)}" target="_blank" rel="noopener">${esc(c.img.cr)} ↗</a></p>
  </div></section>
  ${watch(c)}
- <section class="how band"><div class="wrap"><div class="rv"><div class="m">How it works</div><h2 style="font-size:clamp(30px,3.6vw,46px);margin:10px 0 16px">${esc(c.card)}</h2><p>${esc(c.explain[0][1])}</p></div><div class="rv">${dia[c.id]}</div></div></section>
+ <section class="how band"><div class="wrap"><div class="rv"><h2 style="font-size:clamp(30px,3.6vw,46px);margin:10px 0 16px">${esc(c.card)}</h2><p>${esc(c.explain[0][1])}</p></div><div class="rv">${dia[c.id]}</div></div></section>
  <section class="band"><div class="wrap">
   <div class="figs">${c.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
   <div class="body2">
@@ -428,6 +431,8 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));
 addEventListener('hashchange',()=>{route();reveal()});route();reveal();
 
+/* hero video: plays hero.mp4 when present, falls back to the photo */
+{const v=document.getElementById('herovid');if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.addEventListener('canplay',()=>{v.classList.add('on');v.play().catch(()=>{})},{once:true});v.src='hero.mp4'}}
 /* globe */
 const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
 const N=1400,P=[];const g=Math.PI*(3-Math.sqrt(5));
@@ -444,7 +449,7 @@ function orbit(cx,cy,R,tilt,rot,ang,col,dash,lbl,sz){
  ctx.fillStyle=A;ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
  ctx.strokeStyle='rgba(255,77,31,.35)';ctx.beginPath();ctx.arc(x,y,sz+5,0,Math.PI*2);ctx.stroke();
  ctx.rotate(-rot);const p=[x*Math.cos(rot)-y*Math.sin(rot),x*Math.sin(rot)+y*Math.cos(rot)];
- ctx.font='12px "JetBrains Mono", monospace';ctx.fillStyle='#eceef2';ctx.fillText(lbl,p[0]+12,p[1]-10);
+ ctx.font='12px Inter, sans-serif';ctx.fillStyle='#eceef2';ctx.fillText(lbl,p[0]+12,p[1]-10);
  ctx.restore();
 }
 function draw(t){
@@ -461,7 +466,7 @@ function draw(t){
  // ground site (Bedrock)
  const gp=[Math.cos(0.6)*Math.cos(-1.2),Math.sin(0.6),Math.cos(0.6)*Math.sin(-1.2)];
  {let x=gp[0]*ca+gp[2]*sa,z=-gp[0]*sa+gp[2]*ca;const y2=gp[1]*ct-z*st,z2=gp[1]*st+z*ct;
-  if(z2>0){const X=cx+x*R,Y=cy-y2*R;ctx.strokeStyle=A;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X,Y,4,0,7);ctx.stroke();ctx.font='12px "JetBrains Mono", monospace';ctx.fillStyle='#eceef2';ctx.fillText('Bedrock Robotics',X+10,Y+4)}}
+  if(z2>0){const X=cx+x*R,Y=cy-y2*R;ctx.strokeStyle=A;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X,Y,4,0,7);ctx.stroke();ctx.font='12px Inter, sans-serif';ctx.fillStyle='#eceef2';ctx.fillText('Bedrock Robotics',X+10,Y+4)}}
  ctx.strokeStyle='rgba(43,48,56,1)';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
  orbit(cx,cy,R*1.28,0.32,-0.35,t*0.0006,'rgba(255,77,31,.55)',[],'Xona · LEO',6);
  orbit(cx,cy,R*1.62,0.42,0.25,t*0.00025+2,'rgba(139,145,156,.5)',[2,5],'GPS · MEO',5);
