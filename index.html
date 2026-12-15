@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legible podcast</title>
+<meta name="claude:search" content="Website for Legible, a student-hosted podcast that explains frontier technology through conversations with founders. Each interviewed company gets its own page with a plain-English explainer, a technical diagram, key numbers, timeline and highlights from the episode. A dark, minimal, aerospace-style site with a rotating dot-matrix globe and orbit tracks, like a mission control or engineering datasheet. Includes a Watch section linking the full Xona and Bedrock interviews and the Xona short clips on Google Drive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0d0f12;--ink:#eceef2;--soft:#8b919c;--dim:#4a4f58;--line:#1e2228;--line2:#2b3038;--acc:#ff4d1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:0}
+a{color:inherit}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--soft)}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:rgba(7,8,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-right:auto}
+.logo i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;position:relative;display:block}
+.logo i::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);top:-5px;right:-5px}
+.links{display:flex;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;font-size:14px;color:var(--soft);display:inline-flex;align-items:center;min-height:44px}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a[aria-current]{box-shadow:inset 0 -2px 0 var(--acc)}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center;min-height:min(72vh,640px)}
+.hero h1{font-size:clamp(44px,7vw,88px);font-weight:600}
+.hero h1 span{color:var(--soft)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:31em;margin:24px 0 32px}
+.hero .lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;font-size:15px}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn:hover{background:var(--acc);color:#fff}
+.btn.o:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
+.stage canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{justify-self:center;max-width:480px}}
+.hero .wrap.tk{display:block;min-height:0}
+.ticker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(24px,3vw,40px)}
+.ticker div{padding:18px 20px 22px;border-left:1px solid var(--line)}
+.ticker div:first-child{border-left:0;padding-left:0}
+.ticker b{display:block;font:600 clamp(26px,3vw,36px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+@media(max-width:600px){.ticker{grid-template-columns:minmax(0,1fr)}.ticker div{border-left:0;border-top:1px solid var(--line);padding-left:0}.ticker div:first-child{border-top:0}}
+/* index */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.sh h2{font-size:clamp(32px,4.4vw,56px)}
+.sh p{margin:0;color:var(--soft);max-width:30em}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.idx a{display:grid;grid-template-columns:3.5em minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 2em;gap:20px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line2);text-decoration:none;position:relative}
+.idx a::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.idx a:hover::before{width:100%}
+.idx h3{font-size:clamp(28px,3.4vw,44px);font-weight:500;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.idx a:hover h3{transform:translateX(8px)}
+.idx .k b{display:block;font:500 20px "Inter Tight",sans-serif;color:var(--ink)}
+.idx .ar{font-size:22px;color:var(--soft);transition:color .2s,transform .3s}
+.idx a:hover .ar{color:var(--acc);transform:translateX(4px)}
+@media(max-width:860px){.idx a{grid-template-columns:2.5em minmax(0,1fr) 1.5em;gap:8px 14px}.idx .g,.idx .k{grid-column:2}}
+/* about */
+.about{border-top:1px solid var(--line);background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:20px}
+.about p{color:var(--soft);max-width:34em;margin:0 0 14px}
+.proto{list-style:none;margin:0;padding:0;counter-reset:s}
+.proto li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line2)}
+.proto li:last-child{border-bottom:1px solid var(--line2)}
+.proto b{display:block;font:500 22px "Inter Tight",sans-serif;margin-bottom:4px}
+.proto p{margin:0;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+/* company */
+.ch{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.ch .wrap{grid-template-columns:minmax(0,1fr)}}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-size:14px;margin-bottom:20px}
+.back:hover{color:var(--ink)}
+.ch h1{font-size:clamp(44px,6.6vw,84px);margin:10px 0 20px}
+.ch .one{font-size:clamp(18px,1.7vw,21px);color:var(--soft);margin:0 0 22px;max-width:28em}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border:1px solid var(--line2);border-radius:999px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.dia{width:100%;height:auto;display:block}
+.dia text{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--soft)}
+.dia .t2{fill:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.figs div{padding:24px 20px 26px;border-left:1px solid var(--line2)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:600 clamp(30px,3.6vw,48px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:10px}
+.figs div:first-child b{color:var(--acc)}
+.figs span{color:var(--soft);font-size:14px;display:block;max-width:18em}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line2)}}
+.body2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
+@media(max-width:860px){.body2{grid-template-columns:minmax(0,1fr)}}
+.sec{display:block;padding:26px 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:0}
+.sec h2{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px;font-weight:500}
+.sec p{margin:0;color:#c4c8d0;max-width:40em}
+.panel{border:1px solid var(--line2);border-radius:6px;margin-bottom:20px}
+.panel h3{font:500 14px Inter,sans-serif;color:var(--soft);padding:14px 18px;border-bottom:1px solid var(--line2);letter-spacing:0}
+.tl{list-style:none;margin:0;padding:6px 18px 10px;position:relative}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;position:relative}
+.tl li+li{border-top:1px dashed var(--line2)}
+.tl .m{color:var(--acc)}
+.asked{margin:0;padding:8px 18px 12px 38px;color:#c4c8d0}
+.asked li{padding:6px 0}
+.asked li::marker{color:var(--dim);font-family:"JetBrains Mono",monospace;font-size:12px}
+.quotes{border-top:1px solid var(--line);background:var(--bg2)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0;border-top:1px solid var(--line2)}
+blockquote{margin:0;padding:28px 28px 28px 0;border-bottom:1px solid var(--line2);font:500 clamp(20px,2vw,26px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
+blockquote::before{content:"\201C";display:block;color:var(--acc);font-size:44px;line-height:.6;margin-bottom:12px}
+blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;color:var(--soft);font-style:normal}
+.note{font-size:14px;color:var(--dim);margin-top:18px}
+.src ul{list-style:none;margin:0;padding:6px 18px 12px}
+.src li{padding:8px 0}.src li+li{border-top:1px dashed var(--line2)}
+.src a{text-decoration:none;overflow-wrap:anywhere}.src a:hover{color:var(--acc)}
+.nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border-top:1px solid var(--line2)}
+.nx a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0;border-bottom:1px solid var(--line2);text-decoration:none;font:500 clamp(22px,2.4vw,30px) "Inter Tight",sans-serif;letter-spacing:-.02em}
+.nx a:nth-child(2){padding-left:24px;border-left:1px solid var(--line2)}
+@media(max-width:640px){.nx a:nth-child(2){padding-left:0;border-left:0}}
+.nx a:hover{color:var(--acc)}
+.watch{border-top:1px solid var(--line)}
+.ep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.ep{grid-template-columns:minmax(0,1fr)}}
+.feat{display:block;text-decoration:none;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.feat .scr{aspect-ratio:16/9;position:relative;padding:clamp(22px,3vw,36px);align-items:flex-end;justify-content:space-between;gap:20px;background:repeating-linear-gradient(0deg,#0c0e11 0 3px,#0a0b0e 3px 6px);display:flex;align-items:center;justify-content:center}
+.feat .scr q{position:relative;z-index:1;font:500 clamp(18px,2vw,28px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;max-width:17em;quotes:"\201C" "\201D"}
+.shelf .scr q{font-size:clamp(17px,1.6vw,22px)}
+.play{flex:none;position:relative;z-index:1}
+.feat .scr::after{content:"";position:absolute;inset:14px;border:1px dashed var(--line2);border-radius:3px}
+.play{width:68px;height:68px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:background .15s}
+.play::before{content:"";border-left:18px solid var(--bg);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.feat:hover .play{background:var(--acc)}
+.feat .cap{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;border-top:1px solid var(--line2)}
+.feat .cap b{font:500 19px "Inter Tight",sans-serif}
+.feat .cap span{color:var(--soft);font-size:14px;white-space:nowrap}
+.clips{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.clips a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2);text-decoration:none}
+.clips i{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center}
+.clips i::before{content:"";border-left:9px solid var(--soft);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.clips a:hover i{border-color:var(--acc)}.clips a:hover i::before{border-left-color:var(--acc)}
+.clips small{color:var(--dim);font-size:13px}
+.vnote{font-size:14px;color:var(--dim);margin-top:16px;max-width:42em}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.shelf .feat .cap{flex-direction:column;gap:4px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><i></i>Legible</a>
+  <div class="links" id="navlinks"></div>
+</div></nav>
+
+<main id="home-view">
+  <section class="hero band"><div class="wrap">
+    <div>
+      <h1>Frontier tech,<br><span>made legible.</span></h1>
+      <p class="lead">We're Henri and Edin. We get the founders building <b>navigation satellites, Moon rovers and self-driving excavators</b> on a call and ask them to explain it like we're twelve. Then we write it up here, one page per company, with the videos.</p>
+      <div class="cta"><a class="btn" href="#watch">Watch the interviews</a><a class="btn o" href="#companies">Read the companies</a></div>
+    </div>
+    <div class="stage"><canvas id="globe" aria-label="Rotating dot-matrix Earth with orbit tracks for a navigation satellite and the Moon" role="img"></canvas>
+      <div class="hud m"><span>Recorded 2026</span><span>Hosts: Henri Fiszel, Edin Cheng</span></div></div>
+  </div>
+  <div class="wrap tk"><div class="ticker">
+    <div><b>3</b><span class="m">companies on the record</span></div>
+    <div><b>8</b><span class="m">videos: 2 full interviews, 6 clips</span></div>
+    <div><b>100,000+</b><span class="m">views across platforms</span></div>
+  </div></div></section>
+
+  <section class="band" id="companies"><div class="wrap">
+    <div class="sh"><h2>Companies on the show</h2><p>Each page covers what the company builds, how it works, who we spoke to and what we asked them.</p></div>
+    <ul class="idx" id="idx"></ul>
+  </div></section>
+
+  <section class="watch band" id="watch"><div class="wrap">
+    <div class="sh"><h2>Watch</h2><p>The full conversations, plus the short clips we cut from them.</p></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="vnote">The videos live in the Legible Google Drive for now, so you may need to request access to play them. Public uploads are coming.</p>
+  </div></section>
+
+  <section class="about band" id="about"><div class="wrap">
+    <div>
+      <h2>Why Legible exists</h2>
+      <p>Legible is a student-run podcast that turns complex technology news into something anyone can follow. We interview engineers, rocket scientists and young founders, and ask the questions a curious high schooler would actually ask.</p>
+      <p>One rule for every episode: understand the idea before the business.</p>
+    </div>
+    <ol class="proto">
+      <li><span class="m">Part one</span><div><b>How it actually works</b><p>Why GPS is really a clock. Why the Moon needs cars. We stay on the physics until it clicks.</p></div></li>
+      <li><span class="m">Part two</span><div><b>The founder's path</b><p>How an obsession, a side project or a lab result became a company.</p></div></li>
+      <li><span class="m">Part three</span><div><b>Who pays, and what's next</b><p>The first customer, the hardest problem and what has to go right.</p></div></li>
+    </ol>
+  </div></section>
+</main>
+
+<main id="co-view" hidden></main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="#home" style="margin:0"><i></i>Legible</a>
+  <span>Frontier tech, explained by the people building it.</span>
+</div></footer>
+
+<script>
+{
+const C=[
+{id:'xona-space-systems',name:'Xona Space Systems',color:'#1d6b8f',field:'Navigation satellites',
+ one:'Building Pulsar, a commercial satellite network that upgrades GPS: far more precise, much stronger, and hard to fake.',
+ guest:'Brian Manning, CEO and co-founder',
+ card:'GPS is really a clock running the whole economy. Xona is building the commercial upgrade.',
+ figs:[['~2 cm','target accuracy, versus 3 to 5 m for GPS today'],['100x','stronger signal than GPS at the receiver'],['~250 to 300','small satellites planned, about 20x closer to Earth than GPS'],['$320M+','equity raised, plus government contracts']],
+ explain:[
+  ['What it does','GPS is about 30 large government satellites roughly 20,000 km up, each broadcasting a faint signal that says "here is where I am, and here is what time it is." Your phone compares those timestamps from several satellites to work out where it is. Position is calculated from time, which is why GPS satellites carry atomic clocks: a clock off by one nanosecond puts you off by about a foot.'],
+  ['What Xona is building','Pulsar is a network of much smaller satellites in low Earth orbit, about 20 times closer than GPS. Being closer lets them send a signal about 100 times stronger, aim for centimetre-level accuracy, and reach places GPS struggles with, like dense downtowns and under trees. Instead of flying expensive atomic clocks on every satellite, Xona keeps the network in sync with what Brian calls "a cloud architecture for time."'],
+  ['Why it matters','Farms use GPS to plant straight rows and place fertilizer on each plant. Stock exchanges, power grids and telecom networks use it for time. Self-driving cars need to know which lane they are in, not just which road. And GPS is easy to jam and spoof: the Pokémon Go craze showed anyone could fake a location with a cheap device. Pulsar adds encryption and a watermark on the signal so receivers can tell a real satellite from a fake.'],
+  ['The clever part','Xona designed its signal to work with the GPS chips and antennas already inside billions of devices, so manufacturers can add it without new hardware. Partners announced include Trimble, Hexagon and Septentrio.']],
+ timeline:[['2019','Company founded by a team of Stanford aerospace engineers'],['2022','First tech demonstration satellite proves low-cost time sync in orbit'],['2025','Pulsar-0, the first full-power satellite, launches'],['Oct 2026','Six more satellites scheduled to launch'],['2027 to 2029','Ramp up to the full constellation']],
+ asked:['What do most people misunderstand about how much the world depends on GPS?','How can a new satellite network work with phones and tractors that already exist?','Is Xona a GPS replacement, a backup, or an upgrade?','How does the anti-spoofing watermark work, and why does jamming matter in a real mission?','What did the early demo mission teach you?','How do you launch hundreds of satellites without owning a rocket?','Where is Xona in 10 years?'],
+ quotes:[
+  ['GPS is kind of the invisible utility that powers everything in the modern world.','Brian Manning'],
+  ['If the clock on any one of those satellites is off by even a nanosecond, you’re off by an entire foot.','Brian Manning'],
+  ['Our signals are around 100 times stronger than the GPS signals.','Brian Manning'],
+  ['We’ve driven it from impossible to possible, and possible to plausible, and are now at the point of driving it from plausible to inevitable.','Brian Manning, on commercial satellite navigation'],
+  ['Kind of like the Visa of location. We probably aren’t on the cover of the magazine, but there’s a decent chance we’re the ones behind it.','Brian Manning, on where Xona is headed']],
+ quoteNote:'Quotes are from the recorded Legible interview, lightly trimmed.',
+ vids:{full:['Full interview with Brian Manning','https://drive.google.com/file/d/1OTv1EiTG42-JmcwJaDJDQFJeosh-DH0s/view'],clips:[['Xona’s advantage over GPS','https://drive.google.com/file/d/1AYayieowhsHZjoE7LD3dPCvZRwJ4VeeA/view'],['How GPS works','https://drive.google.com/file/d/1DOp3460JUamLKJp_tsN71_kIXgD7R646/view'],['Pulsar, the satellite','https://drive.google.com/file/d/19TAtgFqI_92htjRJMpIVKEBVTvpUNIw0/view'],['What Xona can do','https://drive.google.com/file/d/1GdSrGB9HD8nBi5RQa5ethjcuDV0Mtz3w/view'],['Where Xona is going','https://drive.google.com/file/d/1zQ5qkBhoTDsIjrvY46RV0dQKDG-ZE6ZK/view']]},
+ src:[['Xona Space Systems','https://www.xonaspace.com']]},
+{id:'lunar-outpost',name:'Lunar Outpost',color:'#5a4bd6',field:'Moon rovers',
+ one:'A Colorado company building the robots and vehicles that will move astronauts, equipment and supplies around the Moon.',
+ guest:'Justin Cyrus, founder and CEO',
+ card:'The Moon has no roads, GPS or repair shops. Lunar Outpost builds the vehicles anyway.',
+ figs:[['2017','founded in Golden, Colorado'],['$220M','first NASA phase for the Pegasus astronaut rover'],['2028','target Moon mission for Pegasus'],['3','vehicles to know: MAPP, Pegasus and Eagle']],
+ explain:[
+  ['What it does','Lunar Outpost builds rovers for the Moon. Small robotic rovers carry experiments, take measurements and scout for useful resources. Larger vehicles are meant to carry astronauts, move cargo and help build a Moon base before people arrive in numbers.'],
+  ['The three vehicles','MAPP (Mobile Autonomous Prospecting Platform) is the small robot, like a robotic pickup truck for the Moon. Pegasus is the near-term vehicle for NASA: it can carry astronauts, be driven from Earth, or drive itself. Eagle is the larger follow-on vehicle for people and cargo.'],
+  ['Building before the market existed','In 2017 almost nobody was buying services on the Moon. So Lunar Outpost also sold technology on Earth: Canary, an air-quality sensor that grew out of its space work, brought in early customers and revenue while the lunar business developed.'],
+  ['The hard lesson','In 2025 MAPP rode to the Moon aboard Intuitive Machines’ Athena lander. The rover survived the trip and talked to Earth, but the lander came down in the wrong position and MAPP could not drive out. Its own technology worked, and the mission still depended on a partner. Lunar Outpost now leads a team that includes General Motors, Goodyear, MDA Space and Leidos.']],
+ timeline:[['2017','Founded by Justin Cyrus and a small technical team'],['Early years','Canary air-quality sensor earns revenue on Earth'],['2025','MAPP reaches the Moon on the Athena lander'],['2026','NASA awards the first Pegasus phase'],['2028','Target Moon mission for Pegasus']],
+ asked:['For someone who has never heard of you, what do you build, and why does the Moon need it?','When did a childhood dream of the Moon become a real company?','Why was an air-quality sensor on Earth a smart place to start?','What happened with MAPP, and what do you tell a team after that?','What is easy for a car on Earth but very hard for a rover on the Moon?','What changes when astronauts trust your vehicle with their lives?','Who pays Lunar Outpost today, and who could pay next?'],
+ quotes:[],
+ src:[['Lunar Outpost','https://www.lunaroutpost.com/about'],['NASA: Moon base rovers update','https://www.nasa.gov/news-release/nasa-provides-update-on-moon-base-rovers-landers-missions/'],['TechCrunch: Lunar Outpost and early revenue','https://techcrunch.com/2022/07/13/lunar-outpost-eyes-up-first-mover-advantage-for-moon-markets/']]},
+{id:'bedrock-robotics',name:'Bedrock Robotics',color:'#c4731a',field:'Autonomous construction',
+ one:'A retrofit kit that lets the excavators contractors already own dig on their own, with nobody in the cab.',
+ guest:'Boris Sofman, co-founder and CEO',
+ card:'Construction can’t hire enough operators. Bedrock teaches existing excavators to dig by themselves.',
+ figs:[['$1.75B','valuation at the February 2026 Series B'],['~$350M','raised in total'],['20 to 80 t','excavators the kit fits'],['2.5 hrs','to install, and fully reversible']],
+ explain:[
+  ['What it does','Bedrock does not build excavators. It sells the Bedrock Operator, a kit that bolts onto machines a contractor already owns: a sensor bar on the cab roof with 360° LiDAR, precise RTK-GPS, a motion sensor and eight HD cameras, plus a computer in the cab. A site manager sets the plan, and the machine sees, plans and digs on its own.'],
+  ['Why it matters','Construction can’t hire enough equipment operators, and projects run late. An autonomous machine can keep working around the clock. For safety, the work area is fenced off in software and the machine stops if a person or object gets too close.'],
+  ['The founder','Boris Sofman has a robotics PhD from Carnegie Mellon. He co-founded Anki, the consumer robotics company behind toy race cars and the Vector robot, then led Waymo’s self-driving truck program. He started Bedrock in 2024 with engineers from Waymo and Anki.'],
+  ['Where they are now','In August 2026 Bedrock announced its first jobs with nobody in the cab, on sites run by Sundt, Champion Site Prep and Zachry. Before that, a person sat in the seat to supervise.']],
+ timeline:[['2024','Founded by ex-Waymo and ex-Anki engineers'],['Jul 2025','Launches with $80M from Eclipse, 8VC, NVIDIA’s fund and others'],['Feb 2026','$270M Series B led by CapitalG'],['Aug 2026','First fully autonomous jobs, with no one in the cab']],
+ asked:['How would you explain Bedrock to the average person?','You don’t build excavators, so what actually shows up when a contractor signs?','Why start with the excavator?','What changed between a supervised cab and an empty one?','Where does training data come from when you have tens of machines, not millions of miles?','Does the number of equipment operators go up or down in five years?','What is the thread between Anki, Waymo trucking and Bedrock?'],
+ quotes:[
+  ['We upgrade it with cameras, LiDAR, sensors, GPS, a computer, and we can do this in two and a half hours. It’s completely reversible.','Boris Sofman, on the retrofit'],
+  ['Effectively we’re making a digital operator.','Boris Sofman'],
+  ['Some of our partners and customers are actually expecting 50% retirement in the next five to seven years.','Boris Sofman, on the operator shortage'],
+  ['The system started doing it and we’re like, “Wow, that’s kind of crazy,” because we never programmed it.','Boris Sofman, on an excavator that learned to push itself up on its bucket'],
+  ['These machines don’t take breaks. They don’t have shift limits.','Boris Sofman'],
+  ['It’s almost like a 3D printer in the world.','Boris Sofman, on Bedrock in 5 to 10 years']],
+ quoteNote:'Quotes are from the recorded Legible interview, lightly trimmed.',
+ vids:{full:['Full interview with Boris Sofman','https://drive.google.com/file/d/1vvgYPj8AMCorMvuXrSC-K8GWGkjUlECd/view'],clips:[]},
+ src:[['TechCrunch: launch and $80M','https://techcrunch.com/2025/07/16/ex-waymo-engineers-launch-bedrock-robotics-with-80m-to-automate-construction'],['GlobeNewswire: first fully autonomous deployments','https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html'],['Construction Dive: $270M Series B','https://www.constructiondive.com/news/bedrock-robotics-raise-ai-automation-funding/811982/'],['Bedrock Robotics','https://bedrockrobotics.com/about']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A='#ff4d1f',L='#2b3038',I='#eceef2';
+
+const dia={
+'xona-space-systems':`<svg class="dia" viewBox="0 0 560 420" role="img" aria-label="Diagram comparing GPS orbit at about 20,000 km with Xona's low Earth orbit about 20 times closer">
+ <defs><radialGradient id="eg" cx=".4" cy=".35"><stop offset="0" stop-color="#1b2028"/><stop offset="1" stop-color="#0b0d10"/></radialGradient></defs>
+ <circle cx="280" cy="470" r="170" fill="url(#eg)" stroke="${L}"/>
+ ${Array.from({length:9},(_,i)=>`<ellipse cx="280" cy="470" rx="${170-i*19}" ry="170" fill="none" stroke="#1a1e24"/>`).join('')}
+ <circle cx="280" cy="470" r="205" fill="none" stroke="${A}" stroke-width="1.5"/>
+ <circle cx="280" cy="470" r="395" fill="none" stroke="${L}" stroke-dasharray="3 5"/>
+ ${[-60,-35,-12,12,35,60].map(a=>{const r=205,x=280+r*Math.sin(a*Math.PI/180),y=470-r*Math.cos(a*Math.PI/180);return `<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${A}"/>`}).join('')}
+ ${[-30,25].map(a=>{const r=395,x=280+r*Math.sin(a*Math.PI/180),y=470-r*Math.cos(a*Math.PI/180);return `<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="none" stroke="${I}" stroke-width="1.5"/>`}).join('')}
+ <line x1="280" y1="300" x2="280" y2="265" stroke="${A}"/><line x1="280" y1="300" x2="280" y2="75" stroke="${L}" stroke-dasharray="2 4"/>
+ <text x="292" y="285" class="t2">Pulsar · low Earth orbit</text><text x="292" y="300">~250 to 300 small satellites</text>
+ <text x="40" y="58" class="t2">GPS · ~20,000 km up</text><text x="40" y="73">~30 large satellites, atomic clocks</text>
+ <text x="40" y="395">Earth</text><text x="552" y="395" text-anchor="end" style="fill:${A}">~20x closer · 100x signal</text>
+</svg>`,
+'lunar-outpost':`<svg class="dia" viewBox="0 0 560 420" role="img" aria-label="Side-profile line drawing of a lunar rover on regolith with labelled parts">
+ <path d="M0 330 Q140 312 280 322 T560 316" fill="none" stroke="${L}"/>
+ ${Array.from({length:22},(_,i)=>`<circle cx="${12+i*25}" cy="${342+((i*37)%18)}" r="${1+(i%3)}" fill="#2b3038"/>`).join('')}
+ <circle cx="470" cy="80" r="30" fill="none" stroke="${L}"/><circle cx="470" cy="80" r="30" fill="#0d0f12"/><path d="M470 50 a30 30 0 0 1 0 60 a18 30 0 0 0 0 -60" fill="#1a1e24"/><text x="430" y="132">Earth, 384,000 km</text>
+ <g fill="none" stroke="${I}" stroke-width="1.5">
+  <rect x="140" y="220" width="250" height="44" rx="6"/>
+  <path d="M190 220 v-42 h96 l20 42"/>
+  <line x1="175" y1="178" x2="330" y2="178"/>
+  <line x1="350" y1="220" x2="362" y2="150"/><circle cx="364" cy="142" r="8"/>
+  <path d="M140 240 h-22 v20 h22"/>
+ </g>
+ <g>${[175,265,355].map(x=>`<circle cx="${x}" cy="296" r="28" fill="#07080a" stroke="${I}" stroke-width="1.5"/><circle cx="${x}" cy="296" r="9" fill="none" stroke="${L}"/>${Array.from({length:8},(_,k)=>`<line x1="${x+9*Math.cos(k*Math.PI/4)}" y1="${296+9*Math.sin(k*Math.PI/4)}" x2="${x+28*Math.cos(k*Math.PI/4)}" y2="${296+28*Math.sin(k*Math.PI/4)}" stroke="#2b3038"/>`).join('')}`).join('')}</g>
+ <circle cx="364" cy="142" r="3" fill="${A}"/>
+ <g stroke="${A}"><line x1="364" y1="134" x2="364" y2="96"/><line x1="236" y1="178" x2="236" y2="120"/><line x1="118" y1="250" x2="70" y2="250"/><line x1="265" y1="324" x2="265" y2="380"/></g>
+ <text x="350" y="88">comms antenna</text><text x="196" y="112">seats or cargo deck</text><text x="20" y="242">tools, arm</text><text x="20" y="256">and payloads</text><text x="200" y="396">wheels built for regolith</text>
+</svg>`,
+'bedrock-robotics':`<svg class="dia" viewBox="0 0 560 420" role="img" aria-label="Line drawing of an excavator with Bedrock's retrofit sensor bar and computer labelled">
+ <line x1="0" y1="330" x2="560" y2="330" stroke="${L}"/>
+ <path d="M30 330 q60 -40 120 0" fill="#0d0f12" stroke="${L}"/>
+ <g fill="none" stroke="${I}" stroke-width="1.5">
+  <rect x="250" y="290" width="250" height="38" rx="19"/>
+  ${[275,335,395,455,475].map(x=>`<circle cx="${x}" cy="309" r="9"/>`).join('')}
+  <rect x="265" y="236" width="220" height="50" rx="4"/>
+  <path d="M380 236 v-78 h70 l22 78"/>
+  <rect x="392" y="172" width="50" height="40" rx="2"/>
+  <path d="M300 240 L200 130 L110 220"/>
+  <path d="M318 246 L214 142 L122 226" stroke="${L}"/>
+  <path d="M110 220 l-34 8 l10 40 l42 -16 z"/>
+ </g>
+ <rect x="376" y="148" width="100" height="10" fill="${A}"/>
+ <rect x="402" y="190" width="18" height="14" fill="none" stroke="${A}"/>
+ <circle cx="426" cy="140" r="6" fill="none" stroke="${A}"/>
+ <g stroke="${A}"><line x1="426" y1="134" x2="426" y2="70"/><line x1="476" y1="153" x2="520" y2="110"/><line x1="411" y1="204" x2="411" y2="352"/></g>
+ <text x="360" y="62" class="t2">Bedrock Operator sensor bar</text><text x="360" y="77">360° LiDAR, 8 HD cameras</text>
+ <text x="440" y="100">RTK-GPS + IMU</text>
+ <text x="420" y="366">on-board computer</text><text x="420" y="381">plans every bucket</text>
+ <text x="20" y="404">Fits 20 to 80 ton machines · installs in 2.5 hours</text>
+</svg>`
+};
+
+document.getElementById('idx').innerHTML=C.map((c,i)=>`<li><a href="#${c.id}"><span class="m">0${i+1}</span><h3>${esc(c.name)}</h3><span class="g m">${esc(c.field)}<br>${esc(c.guest)}</span><span class="k"><b>${esc(c.figs[0][0])}</b><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></a></li>`).join('');
+document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr">${c.quotes[0]?`<q>${esc(c.quotes[0][0])}</q>`:''}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
+const nl=document.getElementById('navlinks');
+nl.innerHTML=C.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#about">About</a>';
+const home=document.getElementById('home-view'),co=document.getElementById('co-view');
+
+function watch(c){
+ const v=c.vids;
+ if(!v)return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2><p>The ${esc(c.name)} episode isn't up yet. It'll be here when it is.</p></div></div></section>`;
+ return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2></div><div class="ep">
+  <a class="feat" href="${esc(v.full[1])}" target="_blank" rel="noopener"><div class="scr">${c.quotes[0]?`<q>${esc(c.quotes[0][0])}</q>`:''}<span class="play"></span></div><div class="cap"><b>${esc(v.full[0])}</b><span>Open in Drive ↗</span></div></a>
+  <div>${v.clips.length?`<ul class="clips">${v.clips.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener"><i></i><span>${esc(k[0])}</span><small>Short ↗</small></a></li>`).join('')}</ul>`:`${c.quotes[1]?`<blockquote style="padding-top:0">${esc(c.quotes[1][0])}<cite>${esc(c.quotes[1][1])}</cite></blockquote>`:''}<p class="vnote">Short clips from this one are on the way.</p>`}
+  <p class="vnote">Videos are in the Legible Google Drive, so you may need to request access to play them.</p></div>
+ </div></div></section>`;
+}
+function page(c){
+ const o=C.filter(x=>x.id!==c.id);
+ return `<section class="ch band"><div class="wrap">
+  <div><a class="back" href="#companies">← All companies</a><div class="m">${esc(c.field)}</div><h1>${esc(c.name)}</h1><p class="one">${esc(c.one)}</p><span class="chip"><i></i>On Legible: ${esc(c.guest)}</span></div>
+  ${dia[c.id]}
+ </div></section>
+ ${watch(c)}
+ <section class="band"><div class="wrap">
+  <div class="figs">${c.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <div class="body2">
+   <div>${c.explain.map((e,i)=>`<div class="sec"><h2>${esc(e[0])}</h2><p>${esc(e[1])}</p></div>`).join('')}</div>
+   <div>
+    <div class="panel"><h3>Timeline</h3><ul class="tl">${c.timeline.map(t=>`<li><span class="m">${esc(t[0])}</span><span>${esc(t[1])}</span></li>`).join('')}</ul></div>
+    <div class="panel"><h3>What we asked</h3><ol class="asked">${c.asked.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+    <div class="panel src"><h3>Sources</h3><ul>${c.src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])} ↗</a></li>`).join('')}</ul></div>
+   </div>
+  </div>
+ </div></section>
+ ${c.quotes.length?`<section class="quotes band"><div class="wrap"><div class="sh"><h2>From the conversation</h2></div><div class="qs">${c.quotes.map(q=>`<blockquote>${esc(q[0])}<cite>${esc(q[1])}</cite></blockquote>`).join('')}</div><p class="note">${esc(c.quoteNote)}</p></div></section>`:''}
+ <section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="sh"><h2>More from Legible</h2></div>
+  <div class="nx">${o.map(x=>`<a href="#${x.id}">${esc(x.name)}<span>→</span></a>`).join('')}</div></div></section>`;
+}
+
+function route(){
+ const h=location.hash.slice(1),c=C.find(x=>x.id===h);
+ nl.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ if(c){home.hidden=true;co.hidden=false;co.innerHTML=page(c);document.title=c.name+' · Legible';window.scrollTo(0,0)}
+ else{co.hidden=true;home.hidden=false;document.title='Legible podcast';const t=h&&h!=='home'&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+}
+addEventListener('hashchange',route);route();
+
+/* globe */
+const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
+const N=1400,P=[];const g=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=g*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+const ro=new ResizeObserver(()=>{size();draw(last)});ro.observe(cv);
+let last=0;
+function orbit(cx,cy,R,tilt,rot,ang,col,dash,lbl,sz){
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
+ ctx.strokeStyle=col;ctx.lineWidth=1;ctx.setLineDash(dash);ctx.beginPath();ctx.ellipse(0,0,R,R*tilt,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ const x=R*Math.cos(ang),y=R*tilt*Math.sin(ang);
+ ctx.fillStyle=A;ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+ ctx.strokeStyle='rgba(255,77,31,.35)';ctx.beginPath();ctx.arc(x,y,sz+5,0,Math.PI*2);ctx.stroke();
+ ctx.rotate(-rot);const p=[x*Math.cos(rot)-y*Math.sin(rot),x*Math.sin(rot)+y*Math.cos(rot)];
+ ctx.font='12px "JetBrains Mono", monospace';ctx.fillStyle='#eceef2';ctx.fillText(lbl,p[0]+12,p[1]-10);
+ ctx.restore();
+}
+function draw(t){
+ if(!W)return;last=t;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2,R=Math.min(W,H)*.25,a=t*0.00012,tl=0.35;
+ const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tl),st=Math.sin(tl);
+ for(const p of P){let x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct;
+  if(z2<-0.05)continue;const s=0.6+z2*0.9;
+  const lat=Math.asin(p[1]),lon=Math.atan2(p[2],p[0]);
+  const land=Math.sin(lon*3+1)*Math.cos(lat*4)+Math.sin(lon*5-lat*3)*.6>0.15;
+  ctx.fillStyle=land?`rgba(236,238,242,${0.25+z2*0.7})`:`rgba(139,145,156,${0.18+z2*0.35})`;
+  const r=(land?1.35:0.9)*s;ctx.fillRect(cx+x*R-r/2,cy-y2*R-r/2,r,r)}
+ // ground site (Bedrock)
+ const gp=[Math.cos(0.6)*Math.cos(-1.2),Math.sin(0.6),Math.cos(0.6)*Math.sin(-1.2)];
+ {let x=gp[0]*ca+gp[2]*sa,z=-gp[0]*sa+gp[2]*ca;const y2=gp[1]*ct-z*st,z2=gp[1]*st+z*ct;
+  if(z2>0){const X=cx+x*R,Y=cy-y2*R;ctx.strokeStyle=A;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X,Y,4,0,7);ctx.stroke();ctx.font='12px "JetBrains Mono", monospace';ctx.fillStyle='#eceef2';ctx.fillText('Bedrock Robotics',X+10,Y+4)}}
+ ctx.strokeStyle='rgba(43,48,56,1)';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+ orbit(cx,cy,R*1.28,0.32,-0.35,t*0.0006,'rgba(255,77,31,.55)',[],'Xona · LEO',6);
+ orbit(cx,cy,R*1.62,0.42,0.25,t*0.00025+2,'rgba(139,145,156,.5)',[2,5],'GPS · MEO',5);
+ orbit(cx,cy,R*1.95,0.22,-0.12,t*0.00008+4,'rgba(139,145,156,.35)',[1,6],'Lunar Outpost · Moon',9);
+}
+function loop(t){draw(t);if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
