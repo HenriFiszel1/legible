@@ -213,7 +213,8 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 .feat .scr.ph{background:#0d0f12;padding:0;align-items:center;justify-content:center}
 .feat .scr.ph img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .feat:hover .scr.ph img{transform:scale(1.05)}
-.feat .scr.ph::after{border:0;inset:0;border-radius:0;background:rgba(7,8,10,.45)}
+.feat .scr.ph::after{border:0;inset:0;border-radius:0;background:rgba(7,8,10,.2)}
+.feat .scr.ph img{filter:none}
 .cover .who{font-size:16px;color:#e2e5ea}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -381,9 +382,11 @@ const dia={
 </svg>`
 };
 
+const STILL={'xona-space-systems':{u:'https://cdn.jsdelivr.net/gh/HenriFiszel1/legible@7183a797d2bd77b0eff4ebc361e6dcd0df97a629/still-xona.jpg',pos:'50% 40%'},'bedrock-robotics':{u:'https://cdn.jsdelivr.net/gh/HenriFiszel1/legible@7183a797d2bd77b0eff4ebc361e6dcd0df97a629/still-bedrock.jpg',pos:'50% 35%'}};
+const shot=c=>STILL[c.id]||c.img;
 const pic=(i,alt)=>`<img src="${esc(i.u)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${i.pos}">`;
 document.getElementById('idx').innerHTML=C.map(c=>`<a class="card rv" href="#${c.id}"><div class="ph">${pic(c.img,c.img.cap)}</div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.card)}</p><span class="m">${esc(c.guest)}</span><div class="k"><span><b>${esc(c.figs[0][0])}</b><br><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></div></div></a>`).join('');
-document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(c.img,'')}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
+document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(shot(c),'Still from the Legible interview with '+c.guest)}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
 const nl=document.getElementById('navlinks');
 nl.innerHTML=C.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#about">About</a>';
 const home=document.getElementById('home-view'),co=document.getElementById('co-view');
@@ -392,7 +395,7 @@ function watch(c){
  const v=c.vids;
  if(!v)return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2><p>The ${esc(c.name)} episode isn't up yet. It'll be here when it is.</p></div></div></section>`;
  return `<section class="watch band"><div class="wrap"><div class="sh"><h2>Watch</h2></div><div class="ep">
-  <a class="feat" href="${esc(v.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(c.img,'')}<span class="play"></span></div><div class="cap"><b>${esc(v.full[0])}</b><span>Open in Drive ↗</span></div></a>
+  <a class="feat" href="${esc(v.full[1])}" target="_blank" rel="noopener"><div class="scr ph">${pic(shot(c),'Still from the Legible interview with '+c.guest)}<span class="play"></span></div><div class="cap"><b>${esc(v.full[0])}</b><span>Open in Drive ↗</span></div></a>
   <div>${v.clips.length?`<ul class="clips">${v.clips.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener"><i></i><span>${esc(k[0])}</span><small>Short ↗</small></a></li>`).join('')}</ul>`:`${c.quotes[1]?`<blockquote style="padding-top:0">${esc(c.quotes[1][0])}<cite>${esc(c.quotes[1][1])}</cite></blockquote>`:''}<p class="vnote">Short clips from this one are on the way.</p>`}
   <p class="vnote">Videos are in the Legible Google Drive, so you may need to request access to play them.</p></div>
  </div></div></section>`;
