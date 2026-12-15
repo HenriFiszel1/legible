@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legible podcast</title>
-<meta name="claude:search" content="Website for Legible, a student-hosted podcast that explains frontier technology through conversations with founders. Each interviewed company gets its own page with a plain-English explainer, a technical diagram, key numbers, timeline and highlights from the episode. A dark, minimal, aerospace-style site with a rotating dot-matrix globe and orbit tracks, like a mission control or engineering datasheet. Includes a Watch section linking the full Xona and Bedrock interviews and the Xona short clips on Google Drive.">
+<meta name="claude:search" content="Website for Legible, a student-hosted podcast that explains frontier technology through conversations with founders. Each interviewed company gets its own page with a plain-English explainer, a technical diagram, key numbers, timeline and highlights from the episode. A dark, minimal, aerospace-style site with a rotating dot-matrix globe and orbit tracks, like a mission control or engineering datasheet, with large real photographs (NASA, U.S. Space Force and Wikimedia Commons) on the home cards and as full-bleed covers on each company page. Includes a Watch section linking the full Xona and Bedrock interviews and the Xona short clips on Google Drive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -152,6 +152,50 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 .vnote{font-size:14px;color:var(--dim);margin-top:16px;max-width:42em}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .shelf .feat .cap{flex-direction:column;gap:4px}
+/* photos */
+.ph{position:relative;overflow:hidden;background:#0d0f12}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05)}
+.credit{font-size:12px;color:var(--dim);text-decoration:none}.credit:hover{color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg2);transition:border-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.card .ph{aspect-ratio:4/3}
+.card .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,8,10,.85))}
+.card .tag{position:absolute;left:16px;bottom:14px;z-index:1}
+.card .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:clamp(26px,2.4vw,32px);font-weight:500}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .k{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:12px;padding-top:14px;border-top:1px solid var(--line2)}
+.card .k b{font:600 24px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.card .ar{color:var(--soft);font-size:20px;transition:color .2s,transform .3s}.card:hover .ar{color:var(--acc);transform:translateX(4px)}
+.earth{position:relative;min-height:clamp(380px,52vw,620px);display:flex;align-items:flex-end;border-top:1px solid var(--line);overflow:hidden}
+.earth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:drift 40s ease-in-out infinite alternate}
+.earth::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.55) 45%,rgba(7,8,10,.1) 100%)}
+.earth .wrap{position:relative;z-index:1;width:100%}
+.earth blockquote{border:0;max-width:16em;font-size:clamp(26px,3.4vw,44px);padding:0}
+.earth .credit{display:inline-block;margin-top:24px}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.cover{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.cover>.ph{position:absolute;inset:0}
+.cover>.ph img{animation:drift 30s ease-in-out infinite alternate}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,10,.35) 0%,rgba(7,8,10,.1) 35%,rgba(7,8,10,.92) 85%,#07080a 100%),linear-gradient(90deg,rgba(7,8,10,.75),transparent 60%)}
+.cover .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:860px){.cover .wrap{grid-template-columns:minmax(0,1fr)}}
+.cover h1{font-size:clamp(48px,8vw,108px);margin:10px 0 20px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.cover .one{font-size:clamp(18px,1.7vw,21px);color:#d5d8de;margin:0 0 22px;max-width:28em}
+.cover .chip{background:rgba(7,8,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cover .cap{font-size:14px;color:#b7bcc5;max-width:26em;border-left:2px solid var(--acc);padding-left:14px}
+.cover .cap .credit{display:block;margin-top:8px}
+.how{border-top:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
+.how p{color:var(--soft);max-width:30em}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.earth img,.cover>.ph img{animation:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -180,13 +224,18 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 
   <section class="band" id="companies"><div class="wrap">
     <div class="sh"><h2>Companies on the show</h2><p>Each page covers what the company builds, how it works, who we spoke to and what we asked them.</p></div>
-    <ul class="idx" id="idx"></ul>
+    <div class="cards" id="idx"></div>
   </div></section>
 
   <section class="watch band" id="watch"><div class="wrap">
     <div class="sh"><h2>Watch</h2><p>The full conversations, plus the short clips we cut from them.</p></div>
     <div class="shelf" id="shelf"></div>
     <p class="vnote">The videos live in the Legible Google Drive for now, so you may need to request access to play them. Public uploads are coming.</p>
+  </div></section>
+
+  <section class="earth band"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1920px-The_Earth_seen_from_Apollo_17.jpg" alt="The whole Earth photographed from Apollo 17" loading="lazy" decoding="async"><div class="wrap">
+    <blockquote>GPS is kind of the invisible utility that powers everything in the modern world.<cite>Brian Manning, Xona Space Systems, on Legible</cite></blockquote>
+    <a class="credit" href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" target="_blank" rel="noopener">Photo: NASA / Apollo 17 crew, public domain</a>
   </div></section>
 
   <section class="about band" id="about"><div class="wrap">
@@ -213,7 +262,7 @@ blockquote cite{display:block;margin-top:16px;font:400 14px Inter,sans-serif;col
 <script>
 {
 const C=[
-{id:'xona-space-systems',name:'Xona Space Systems',color:'#1d6b8f',field:'Navigation satellites',
+{id:'xona-space-systems',img:{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/GPS_III.jpg/1920px-GPS_III.jpg", "cap": "A GPS III satellite on the ground before launch. Today’s GPS satellites are this big. Xona’s Pulsar satellites are far smaller and fly about 20x closer to Earth.", "cr": "Photo: Lockheed Martin / U.S. Space Force, public domain", "link": "https://commons.wikimedia.org/wiki/File:GPS_III.jpg", "pos": "50% 45%"},name:'Xona Space Systems',color:'#1d6b8f',field:'Navigation satellites',
  one:'Building Pulsar, a commercial satellite network that upgrades GPS: far more precise, much stronger, and hard to fake.',
  guest:'Brian Manning, CEO and co-founder',
  card:'GPS is really a clock running the whole economy. Xona is building the commercial upgrade.',
@@ -234,7 +283,7 @@ const C=[
  quoteNote:'Quotes are from the recorded Legible interview, lightly trimmed.',
  vids:{full:['Full interview with Brian Manning','https://drive.google.com/file/d/1OTv1EiTG42-JmcwJaDJDQFJeosh-DH0s/view'],clips:[['Xona’s advantage over GPS','https://drive.google.com/file/d/1AYayieowhsHZjoE7LD3dPCvZRwJ4VeeA/view'],['How GPS works','https://drive.google.com/file/d/1DOp3460JUamLKJp_tsN71_kIXgD7R646/view'],['Pulsar, the satellite','https://drive.google.com/file/d/19TAtgFqI_92htjRJMpIVKEBVTvpUNIw0/view'],['What Xona can do','https://drive.google.com/file/d/1GdSrGB9HD8nBi5RQa5ethjcuDV0Mtz3w/view'],['Where Xona is going','https://drive.google.com/file/d/1zQ5qkBhoTDsIjrvY46RV0dQKDG-ZE6ZK/view']]},
  src:[['Xona Space Systems','https://www.xonaspace.com']]},
-{id:'lunar-outpost',name:'Lunar Outpost',color:'#5a4bd6',field:'Moon rovers',
+{id:'lunar-outpost',img:{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Apollo_15_Lunar_Rover_and_Irwin.jpg/1920px-Apollo_15_Lunar_Rover_and_Irwin.jpg", "cap": "Apollo 15’s rover on the Moon in 1971. Nobody has driven there since 1972. Lunar Outpost is building the vehicles for the return.", "cr": "Photo: NASA / David Scott, public domain", "link": "https://commons.wikimedia.org/wiki/File:Apollo_15_Lunar_Rover_and_Irwin.jpg", "pos": "50% 55%"},name:'Lunar Outpost',color:'#5a4bd6',field:'Moon rovers',
  one:'A Colorado company building the robots and vehicles that will move astronauts, equipment and supplies around the Moon.',
  guest:'Justin Cyrus, founder and CEO',
  card:'The Moon has no roads, GPS or repair shops. Lunar Outpost builds the vehicles anyway.',
@@ -248,7 +297,7 @@ const C=[
  asked:['For someone who has never heard of you, what do you build, and why does the Moon need it?','When did a childhood dream of the Moon become a real company?','Why was an air-quality sensor on Earth a smart place to start?','What happened with MAPP, and what do you tell a team after that?','What is easy for a car on Earth but very hard for a rover on the Moon?','What changes when astronauts trust your vehicle with their lives?','Who pays Lunar Outpost today, and who could pay next?'],
  quotes:[],
  src:[['Lunar Outpost','https://www.lunaroutpost.com/about'],['NASA: Moon base rovers update','https://www.nasa.gov/news-release/nasa-provides-update-on-moon-base-rovers-landers-missions/'],['TechCrunch: Lunar Outpost and early revenue','https://techcrunch.com/2022/07/13/lunar-outpost-eyes-up-first-mover-advantage-for-moon-markets/']]},
-{id:'bedrock-robotics',name:'Bedrock Robotics',color:'#c4731a',field:'Autonomous construction',
+{id:'bedrock-robotics',img:{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Caterpillar_330_excavator_on_a_pile_of_dirt.jpg/1920px-Caterpillar_330_excavator_on_a_pile_of_dirt.jpg", "cap": "A Caterpillar 330, the kind of 20 to 80 ton excavator Bedrock’s kit turns autonomous without changing the machine.", "cr": "Photo: Matthew T Rader, CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg", "pos": "50% 60%"},name:'Bedrock Robotics',color:'#c4731a',field:'Autonomous construction',
  one:'A retrofit kit that lets the excavators contractors already own dig on their own, with nobody in the cab.',
  guest:'Boris Sofman, co-founder and CEO',
  card:'Construction can’t hire enough operators. Bedrock teaches existing excavators to dig by themselves.',
@@ -328,7 +377,8 @@ const dia={
 </svg>`
 };
 
-document.getElementById('idx').innerHTML=C.map((c,i)=>`<li><a href="#${c.id}"><span class="m">0${i+1}</span><h3>${esc(c.name)}</h3><span class="g m">${esc(c.field)}<br>${esc(c.guest)}</span><span class="k"><b>${esc(c.figs[0][0])}</b><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></a></li>`).join('');
+const pic=(i,alt)=>`<img src="${esc(i.u)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${i.pos}">`;
+document.getElementById('idx').innerHTML=C.map(c=>`<a class="card rv" href="#${c.id}"><div class="ph">${pic(c.img,c.img.cap)}<span class="tag m" style="color:#eceef2">${esc(c.field)}</span></div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.card)}</p><span class="m">${esc(c.guest)}</span><div class="k"><span><b>${esc(c.figs[0][0])}</b><br><span class="m">${esc(c.figs[0][1])}</span></span><span class="ar">→</span></div></div></a>`).join('');
 document.getElementById('shelf').innerHTML=C.filter(c=>c.vids).map(c=>`<a class="feat" href="${esc(c.vids.full[1])}" target="_blank" rel="noopener"><div class="scr">${c.quotes[0]?`<q>${esc(c.quotes[0][0])}</q>`:''}<span class="play"></span></div><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.guest)} · full interview${c.vids.clips.length?' + '+c.vids.clips.length+' clips':''} ↗</span></div></a>`).join('');
 const nl=document.getElementById('navlinks');
 nl.innerHTML=C.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join('')+'<a href="#about">About</a>';
@@ -345,15 +395,16 @@ function watch(c){
 }
 function page(c){
  const o=C.filter(x=>x.id!==c.id);
- return `<section class="ch band"><div class="wrap">
-  <div><a class="back" href="#companies">← All companies</a><div class="m">${esc(c.field)}</div><h1>${esc(c.name)}</h1><p class="one">${esc(c.one)}</p><span class="chip"><i></i>On Legible: ${esc(c.guest)}</span></div>
-  ${dia[c.id]}
+ return `<section class="cover band"><div class="ph">${pic(c.img,c.img.cap)}</div><div class="wrap">
+  <div><a class="back" href="#companies">← All companies</a><div class="m" style="color:#cfd3da">${esc(c.field)}</div><h1>${esc(c.name)}</h1><p class="one">${esc(c.one)}</p><span class="chip"><i></i>On Legible: ${esc(c.guest)}</span></div>
+  <p class="cap">${esc(c.img.cap)}<a class="credit" href="${esc(c.img.link)}" target="_blank" rel="noopener">${esc(c.img.cr)} ↗</a></p>
  </div></section>
  ${watch(c)}
+ <section class="how band"><div class="wrap"><div class="rv"><div class="m">How it works</div><h2 style="font-size:clamp(30px,3.6vw,46px);margin:10px 0 16px">${esc(c.card)}</h2><p>${esc(c.explain[0][1])}</p></div><div class="rv">${dia[c.id]}</div></div></section>
  <section class="band"><div class="wrap">
   <div class="figs">${c.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
   <div class="body2">
-   <div>${c.explain.map((e,i)=>`<div class="sec"><h2>${esc(e[0])}</h2><p>${esc(e[1])}</p></div>`).join('')}</div>
+   <div>${c.explain.slice(1).map((e,i)=>`<div class="sec"><h2>${esc(e[0])}</h2><p>${esc(e[1])}</p></div>`).join('')}</div>
    <div>
     <div class="panel"><h3>Timeline</h3><ul class="tl">${c.timeline.map(t=>`<li><span class="m">${esc(t[0])}</span><span>${esc(t[1])}</span></li>`).join('')}</ul></div>
     <div class="panel"><h3>What we asked</h3><ol class="asked">${c.asked.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
@@ -372,7 +423,9 @@ function route(){
  if(c){home.hidden=true;co.hidden=false;co.innerHTML=page(c);document.title=c.name+' · Legible';window.scrollTo(0,0)}
  else{co.hidden=true;home.hidden=false;document.title='Legible podcast';const t=h&&h!=='home'&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
 }
-addEventListener('hashchange',route);route();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));
+addEventListener('hashchange',()=>{route();reveal()});route();reveal();
 
 /* globe */
 const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
